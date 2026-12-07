@@ -14,3 +14,5 @@ draft: true
 > 
 > Prozentwert: $$G \cdot p\% = W$$
 
+Aufgaben zum Üben, mit Merksatz zum Prozentzeichen: [[Prozentrechnung Übungen]]
+
