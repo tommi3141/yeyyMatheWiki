@@ -37,6 +37,8 @@ Und dann die Kurvendiskussion, also das wofür du das Ableiten überhaupt gelern
 
 - **[[Histogramm]]** — Wahrscheinlichkeitsverteilungen ablesen und verstehen, mit einer Animation
   zur Binomialverteilung.
+- **[[Bernoulli-Formel]]** — wie wahrscheinlich genau $k$ Treffer sind, am Beispiel eines Glücksrads,
+  mit Histogramm und kumulierter Wahrscheinlichkeit.
 
 ## Vektorgeometrie
 
