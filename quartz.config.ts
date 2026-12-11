@@ -16,7 +16,7 @@ const config: QuartzConfig = {
       provider: "plausible",
     },
     locale: "en-US",
-    baseUrl: "quartz.jzhao.xyz",
+    baseUrl: "yeyymathewiki.pages.dev",
     ignorePatterns: ["private", "Private","Extra", "templates","Templates", ".obsidian", ".claude", "CLAUDE.md"],
     defaultDateType: "modified",
     theme: {

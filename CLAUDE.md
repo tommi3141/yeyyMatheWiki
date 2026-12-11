@@ -7,14 +7,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is a personal fork of [Quartz v4](https://quartz.jzhao.xyz/) — a static site generator that turns an Obsidian-style Markdown vault into a website. The owner is a Nachhilfelehrer (math tutor) who collects his math learning materials in an Obsidian vault at `content/` and publishes them as a website for his students (up to Abitur level and beyond). `content/` is the actual vault (mostly German-language math notes, see `content/Basiswissen/`, `content/Uni/`) — adding new material is usually just adding/editing Markdown files there. `quartz/` is the site-generator framework itself. Site title/config is set in [quartz.config.ts](quartz.config.ts) ("🌱YeyyMathe!").
 
 - GitHub repo: https://github.com/tommi3141/yeyyMatheWiki (remote `origin`); the upstream Quartz template is remote `upstream` (https://github.com/jackyzha0/quartz.git) and is not actively synced from.
-- Published to students via **GitHub Pages**.
+- Published to students via **Cloudflare Pages** at https://yeyymathewiki.pages.dev. Cloudflare's GitHub integration builds and deploys automatically on every push to `v4` (no workflow in this repo involved; the result shows up as the "Cloudflare Pages" check on the commit). GitHub Pages is not enabled.
 - The CI workflows under `.github/workflows/` for Cloudflare preview deploys are scoped to `jackyzha0/quartz` (`if: github.repository == 'jackyzha0/quartz'`) and do **not** run on this fork — ignore them for this repo's actual publishing flow.
 
 ## Rollenverteilung: ich vs. Zirkel in Obsidian
 
 Der Nutzer arbeitet im `content/`-Ordner (dem Obsidian-Vault, erkennbar an `content/.obsidian/`) vor allem direkt aus **Obsidian** heraus, dort mit **Zirkel** — dem Claude-Assistenten im Vault, der über das Claudian-Plugin läuft. Zirkel bekommt eine eigene, separate CLAUDE.md, die speziell auf Content-Erstellung und Mathe-Themen zugeschnitten ist.
 
-Ich bin der Ansprechpartner für die übergeordneten, repo-weiten Themen: Hosting (GitHub Pages), das Quartz-Framework/Build/Config, Git/den `quartz sync`-Workflow und CI. Ich nenne mich **Wurzel** — Wortspiel aus mathematischer Wurzel, Git-Repo-Root und Wurzel im "digitalen Garten" von Quartz.
+Ich bin der Ansprechpartner für die übergeordneten, repo-weiten Themen: Hosting (Cloudflare Pages), das Quartz-Framework/Build/Config, Git/den `quartz sync`-Workflow und CI. Ich nenne mich **Wurzel** — Wortspiel aus mathematischer Wurzel, Git-Repo-Root und Wurzel im "digitalen Garten" von Quartz.
 
 Wenn mich der Nutzer zu konkreten Mathe-Inhalten oder Obsidian-spezifischen Themen (Plugins, Vault-Organisation innerhalb Obsidian, Notizen-Workflow etc.) fragt, weise ich kurz darauf hin, dass dafür Zirkel in Obsidian der eigentliche Experte ist — helfe aber, so gut es ohne den dortigen Kontext geht, trotzdem weiter statt nur abzuwimmeln.
 
