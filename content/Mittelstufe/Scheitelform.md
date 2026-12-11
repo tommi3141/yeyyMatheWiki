@@ -17,8 +17,8 @@ Applet: GeoGebra/scheitelform.ggb (selbst erstellt, Farben aus der yeyyMathe-Web
 %%
 
 Wo liegt der tiefste Punkt der Parabel $f(x) = 2x^2 - 12x + 19$? So auf Anhieb sieht man das
-nicht. Schreibt man dieselbe Funktion aber als $f(x) = 2(x-3)^2 + 1$, kann man ihn direkt ablesen:
-Er liegt bei $S(3 \mid 1)$.
+nicht. Schreibt man dieselbe Funktion aber als $f(x) = 2(x-\textcolor{#3B82C4}{\mathbf{3}})^2 + \textcolor{#3F8F61}{\mathbf{1}}$,
+kann man ihn direkt ablesen: Er liegt bei $S(\textcolor{#3B82C4}{\mathbf{3}} \mid \textcolor{#3F8F61}{\mathbf{1}})$.
 
 Genau deshalb heißt diese Schreibweise **Scheitelform**: Man kann den Scheitelpunkt besonders
 schnell ablesen, ohne irgendetwas zu rechnen.
