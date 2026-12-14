@@ -12,6 +12,8 @@ Mit einem Histogramm kann die Wahrscheinlichkeitsverteilung von Zufallsexperimen
 
 ![[histogramm.ggb|860x620]]
 
+![[histogramm-16x9.ggb|1600x900]]
+
 <iframe scrolling="no" title="Dynamische Animation zur Veranschaulichung und Kontrolle vieler Modellierungen bei Binomialverteilungen bis n=200." src="https://www.geogebra.org/material/iframe/id/nbahg3ff/width/1000/height/600/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="700" height="420" style="border:0px;" allowfullscreen> </iframe>
 
 > [!note]+ Aufgaben
