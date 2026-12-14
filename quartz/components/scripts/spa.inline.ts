@@ -98,6 +98,16 @@ async function _navigate(url: URL, isBack: boolean = false) {
   if (announcer.textContent !== title) {
     announcer.textContent = title
   }
+  // Elemente, die Skripte dauerhaft an <body> gehängt und mit data-persist markiert haben
+  // (z.B. GeoGebras verstecktes Code-iframe), an derselben Stelle in die neue Seite übernehmen.
+  // micromorph vergleicht die Kinder von <body> nach Position: Fehlen sie in der neuen Seite,
+  // würden sie entfernt, und ein iframe verliert beim Entfernen oder Verschieben seinen Inhalt.
+  Array.from(document.body.children).forEach((el, i) => {
+    if (el !== announcer && el.hasAttribute("data-persist")) {
+      html.body.insertBefore(el.cloneNode(true), html.body.children[i] ?? null)
+    }
+  })
+
   announcer.dataset.persist = ""
   html.body.appendChild(announcer)
 

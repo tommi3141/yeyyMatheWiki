@@ -9,7 +9,52 @@
   const DEPLOY_URL = "https://www.geogebra.org/apps/deployggb.js"
   let deployPromise: Promise<void> | null = null
 
+  // GeoGebra hängt beim Laden eigene Skripte, Styles und versteckte Elemente an <head> und
+  // <body>. Quartz' SPA-Navigation entfernt bei jedem Seitenwechsel alles in <head> ohne
+  // `spa-preserve` und alles in <body> ohne `data-persist`. Danach kann GeoGebra auf der
+  // nächsten Seite keine Applets mehr zeichnen. Deshalb markieren wir alles, was außerhalb
+  // eines Seitenwechsels hinzukommt (also von GeoGebra stammt), als dauerhaft.
+  let quartzPatching = false
+  let guardStarted = false
+  function guardGeoGebraNodes() {
+    if (guardStarted) return
+    guardStarted = true
+    // Eigene Elemente von Quartz, die außerhalb eines Seitenwechsels an <body> kommen
+    const quartzBodyClasses = ["navigation-progress", "popover"]
+    const observers: [MutationObserver, string][] = []
+    const markAll = (records: MutationRecord[], attr: string) => {
+      for (const r of records) {
+        for (const node of r.addedNodes) {
+          if (!(node instanceof Element)) continue
+          if (quartzBodyClasses.some((c) => node.classList.contains(c))) continue
+          node.setAttribute(attr, "")
+        }
+      }
+    }
+    for (const [target, attr] of [
+      [document.head, "spa-preserve"],
+      [document.body, "data-persist"],
+    ] as const) {
+      const obs = new MutationObserver((records) => {
+        if (!quartzPatching) markAll(records, attr)
+      })
+      obs.observe(target, { childList: true })
+      observers.push([obs, attr])
+    }
+    // MutationObserver meldet asynchron: Vor dem Seitenwechsel noch offene Meldungen
+    // (GeoGebra) markieren, die während des Wechsels (Quartz) verwerfen.
+    document.addEventListener("prenav", () => {
+      for (const [obs, attr] of observers) markAll(obs.takeRecords(), attr)
+      quartzPatching = true
+    })
+    document.addEventListener("nav", () => {
+      for (const [obs] of observers) obs.takeRecords()
+      quartzPatching = false
+    })
+  }
+
   function loadDeployScript(): Promise<void> {
+    guardGeoGebraNodes()
     if (ggbWindow.GGBApplet) return Promise.resolve()
     if (!deployPromise) {
       deployPromise = new Promise((resolve, reject) => {
