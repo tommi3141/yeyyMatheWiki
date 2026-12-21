@@ -40,6 +40,7 @@ direkt im Browser bedienen, ohne irgendetwas zu installieren.
 - [[Scheitelform]] — mit drei Reglern die Parabel verschieben und strecken
 - [[Funktionsterm aufstellen]]
 - [[Histogramm]]
+- [[Transformation von Funktionen]] — mit vier Reglern beliebige Funktionen verschieben, strecken und spiegeln
 
 ## Notizen
 
